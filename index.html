@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Corpus Christi Spatial Analysis | GISC 2338 Portfolio</title>
+  <title>Corpus Christi Storm Inlets Spatial Explorer | GISSC 2338 Portfolio</title>
 
   <!-- Calcite Design System & ArcGIS Maps SDK for JavaScript 4.31 -->
   <script type="module" src="https://js.arcgis.com/calcite-components/2.13.2/calcite.esm.js"></script>
@@ -35,7 +35,6 @@
       line-height: 1.6;
     }
 
-    /* Portfolio Header */
     header {
       background: linear-gradient(135deg, var(--primary), var(--secondary));
       color: white;
@@ -65,14 +64,12 @@
       max-width: 800px;
     }
 
-    /* Main Container */
     main {
       max-width: 1300px;
       margin: 2rem auto;
       padding: 0 1.5rem;
     }
 
-    /* Interactive Toolbar */
     .analysis-bar {
       background: var(--card-bg);
       padding: 1rem 1.5rem;
@@ -126,7 +123,6 @@
       font-size: 0.95rem;
     }
 
-    /* Map Container - Large Focus Area */
     .map-wrapper {
       height: 680px;
       width: 100%;
@@ -144,7 +140,6 @@
       height: 100%;
     }
 
-    /* Report / Narrative Grid */
     .report-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
@@ -193,13 +188,12 @@
 <body>
 
   <header>
-    <span class="tag">GISC 2338 • Web Map Development Portfolio</span>
-    <h1 id="project-title">Corpus Christi Spatial Infrastructure & Community Explorer</h1>
-    <p>An interactive web GIS application built with ArcGIS Map Components to visualize, query, and analyze municipal spatial data across Corpus Christi, Texas.</p>
+    <span class="tag">GISSC 2338 • Web Map Development Portfolio</span>
+    <h1 id="project-title">Corpus Christi Storm Inlets Spatial Explorer</h1>
+    <p>An interactive web GIS application built with ArcGIS Map Components to visualize, query, and analyze storm drainage inlet infrastructure across Corpus Christi, Texas.</p>
   </header>
 
   <main>
-    <!-- Interactive Query & Filter Bar -->
     <section class="analysis-bar" aria-label="Spatial Query Tools">
       <div class="analysis-controls">
         <label for="field-select"><strong>Filter Attribute:</strong></label>
@@ -213,79 +207,60 @@
       <div id="feature-count">Loading dataset features...</div>
     </section>
 
-    <!-- Main Interactive Map with 9 ArcGIS Map Components -->
     <div class="map-wrapper">
       <arcgis-map id="cc-map" basemap="gray-vector" center="-97.39665, 27.72765" zoom="11">
-        <!-- Component 1: Popup -->
         <arcgis-popup slot="popup"></arcgis-popup>
-
-        <!-- Component 2: Zoom -->
         <arcgis-zoom position="top-left"></arcgis-zoom>
-
-        <!-- Component 3: Home -->
         <arcgis-home position="top-left"></arcgis-home>
-
-        <!-- Component 4: Compass -->
         <arcgis-compass position="top-left"></arcgis-compass>
-
-        <!-- Component 5: Search -->
         <arcgis-search position="top-right"></arcgis-search>
-
-        <!-- Component 6: Expand + Layer List -->
         <arcgis-expand position="top-right" expand-icon="layers" expand-tooltip="Toggle Layers">
           <arcgis-layer-list></arcgis-layer-list>
         </arcgis-expand>
-
-        <!-- Component 7: Expand + Basemap Gallery -->
         <arcgis-expand position="top-right" expand-icon="basemap" expand-tooltip="Switch Basemap">
           <arcgis-basemap-gallery></arcgis-basemap-gallery>
         </arcgis-expand>
-
-        <!-- Component 8: Expand + Legend -->
         <arcgis-expand position="bottom-left" expand-icon="legend" expand-tooltip="Map Legend" expanded>
           <arcgis-legend></arcgis-legend>
         </arcgis-expand>
-
-        <!-- Component 9: Scale Bar -->
         <arcgis-scale-bar position="bottom-right" unit="dual"></arcgis-scale-bar>
       </arcgis-map>
     </div>
 
-    <!-- Written Report & Portfolio Documentation -->
     <section class="report-grid">
       <article class="card">
         <h2>1. Project Narrative</h2>
         <p>
-          Understanding spatial patterns across Corpus Christi is essential for urban planning, resource allocation, and community awareness. This application transforms raw municipal GIS records into an accessible, interactive decision-support tool.
+          Growing up in Corpus Christi, I have seen firsthand how quickly heavy coastal downpours, tropical storms, and flat terrain can lead to localized street flooding. Storm inlets are the critical first entry point of the city's drainage network, capturing surface runoff before water backs up into neighborhoods, intersections, and low-lying corridors.
         </p>
         <p>
-          Designed as a portfolio showcase for <strong>GISC 2338</strong>, this project demonstrates how modern web mapping technologies bridge the gap between complex civic datasets and intuitive public exploration. Users can inspect individual records, compare spatial distributions against different basemaps, and isolate specific subsets of data in real time.
+          I built this interactive web map for <strong>GISSC 2338</strong> to make Corpus Christi's storm inlet infrastructure visible and easy to explore. Whether viewed by fellow residents, civil planners, or potential employers, the application turns municipal asset records into a practical tool for understanding how drainage coverage supports community resilience across the Coastal Bend.
         </p>
       </article>
 
       <article class="card">
-        <h2>2. Data & Methodology</h2>
+        <h2>2. Data &amp; Methodology</h2>
         <p>
-          <strong>Data Source:</strong> Sourced directly from the <em>City of Corpus Christi Open Data Portal</em> (ArcGIS Online Item ID: <code>9da8c5ac2e1a4378973bf6dd7df64e92</code>).
+          <strong>Data Source:</strong> This map connects directly to the <em>City of Corpus Christi Open Data Portal</em> Storm Inlets feature layer (ArcGIS Online Item ID: <code>9da8c5ac2e1a4378973bf6dd7df64e92</code>), where each point feature represents a mapped storm drainage inlet along city streets and right-of-ways.
         </p>
         <p>
-          <strong>Architecture & Tech Stack:</strong> Built using semantic HTML5, responsive CSS Grid, and the <strong>ArcGIS Maps SDK for JavaScript (v4.31) Web Components</strong>. Rather than relying on static exports, the map connects live to the hosted feature service, ensuring attribute accuracy and dynamic popup rendering across all fields.
+          <strong>Observed Spatial Patterns:</strong> Exploring the dataset reveals dense, linear clusters of inlets aligned along major arterial roadways, commercial corridors, and older urban grid neighborhoods—such as Downtown, Uptown, and the Southside—where impervious pavement generates high runoff. By contrast, inlet spacing widens in lower-density outer zones and near natural drainage outfalls, reflecting differences in street curb design and stormwater conveyance systems.
         </p>
       </article>
 
       <article class="card">
-        <h2>3. Spatial Analysis & Capabilities</h2>
+        <h2>3. Spatial Analysis &amp; Capabilities</h2>
         <ul>
-          <li><strong>Dynamic Attribute Querying:</strong> Use the query toolbar above the map to filter features using SQL <code>WHERE</code> expressions and see live feature counts update automatically.</li>
-          <li><strong>Interactive Feature Inspection:</strong> Click any feature on the map to trigger the <code>&lt;arcgis-popup&gt;</code> component displaying structured attribute tables.</li>
-          <li><strong>Multi-Scale Navigation & Context:</strong> Includes address geocoding (<code>&lt;arcgis-search&gt;</code>), basemap switching for aerial/street comparison, layer visibility controls, and a dual-unit scale bar.</li>
+          <li><strong>Dynamic Attribute Querying:</strong> Use the filter bar above the map to isolate storm inlets by specific attributes (such as inlet type, status, material, or district) and watch the live feature count update to compare infrastructure distribution.</li>
+          <li><strong>Interactive Feature Inspection:</strong> Click any storm inlet point on the map to trigger the <code>&lt;arcgis-popup&gt;</code> component and inspect its municipal asset ID, structural attributes, and maintenance details.</li>
+          <li><strong>Basemap &amp; Neighborhood Comparison:</strong> Switch to aerial imagery using the basemap gallery or search specific Corpus Christi streets with <code>&lt;arcgis-search&gt;</code> to see how inlet placement aligns with intersections, low spots, and surrounding development.</li>
         </ul>
       </article>
     </section>
   </main>
 
   <footer>
-    <p>Created for GISC 2338 • Data provided by the City of Corpus Christi Open Data Portal • Hosted on GitHub Pages</p>
+    <p>Created for GISSC 2338 • Data provided by the City of Corpus Christi Open Data Portal • Hosted on GitHub Pages</p>
   </footer>
 
   <script>
@@ -298,7 +273,6 @@
       const countDisplay = document.getElementById("feature-count");
       const titleEl = document.getElementById("project-title");
 
-      // Load the Corpus Christi Open Data dataset via its Portal Item ID
       const portalItem = new PortalItem({
         id: "9da8c5ac2e1a4378973bf6dd7df64e92"
       });
@@ -315,12 +289,10 @@
         try {
           await datasetLayer.load();
 
-          // Update page title with actual dataset title if available
           if (datasetLayer.title) {
             titleEl.textContent = `${datasetLayer.title} — Corpus Christi Spatial Explorer`;
           }
 
-          // Configure automatic popup template showing all readable attributes
           datasetLayer.popupTemplate = {
             title: datasetLayer.displayField ? `{${datasetLayer.displayField}}` : datasetLayer.title,
             content: [
@@ -336,7 +308,6 @@
             ]
           };
 
-          // Populate the query dropdown with valid attribute fields
           fieldSelect.innerHTML = "";
           datasetLayer.fields
             .filter(f => ["string", "integer", "small-integer", "double", "single"].includes(f.type))
@@ -348,7 +319,6 @@
               fieldSelect.appendChild(option);
             });
 
-          // Zoom to layer extent if valid
           if (datasetLayer.fullExtent) {
             mapEl.view.goTo(datasetLayer.fullExtent).catch(() => {});
           }
@@ -365,7 +335,6 @@
         countDisplay.textContent = `Showing ${count.toLocaleString()} features`;
       }
 
-      // Apply SQL Definition Expression for Spatial/Attribute Filtering
       applyBtn.addEventListener("click", async () => {
         const selectedOption = fieldSelect.options[fieldSelect.selectedIndex];
         const fieldName = selectedOption.value;
@@ -387,7 +356,6 @@
         await updateFeatureCount();
       });
 
-      // Reset Filter
       resetBtn.addEventListener("click", async () => {
         filterInput.value = "";
         datasetLayer.definitionExpression = null;
