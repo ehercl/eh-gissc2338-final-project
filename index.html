@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Corpus Christi Spatial Analysis | GISSC 2338 Portfolio</title>
+  <title>Corpus Christi Storm Inlets Spatial Explorer | GISSC 2338 Portfolio</title>
 
   <!-- Calcite Design System & ArcGIS Maps SDK for JavaScript 4.31 -->
   <script type="module" src="https://js.arcgis.com/calcite-components/2.13.2/calcite.esm.js"></script>
@@ -189,8 +189,8 @@
 
   <header>
     <span class="tag">GISSC 2338 • Web Map Development Portfolio</span>
-    <h1 id="project-title">Corpus Christi Spatial Infrastructure &amp; Community Explorer</h1>
-    <p>An interactive web GIS application built with ArcGIS Map Components to visualize, query, and analyze municipal spatial data across Corpus Christi, Texas.</p>
+    <h1 id="project-title">Corpus Christi Storm Inlets Spatial Explorer</h1>
+    <p>An interactive web GIS application built with ArcGIS Map Components to visualize, query, and analyze storm drainage inlet infrastructure across Corpus Christi, Texas.</p>
   </header>
 
   <main>
@@ -231,29 +231,29 @@
       <article class="card">
         <h2>1. Project Narrative</h2>
         <p>
-          Understanding spatial patterns across Corpus Christi is essential for urban planning, resource allocation, and community awareness. This application turns municipal GIS records into an interactive web map so visitors can explore where features cluster and inspect local details.
+          Growing up in Corpus Christi, I have seen firsthand how quickly heavy coastal downpours, tropical storms, and flat terrain can lead to localized street flooding. Storm inlets are the critical first entry point of the city's drainage network, capturing surface runoff before water backs up into neighborhoods, intersections, and low-lying corridors.
         </p>
         <p>
-          Built as a portfolio project for <strong>GISSC 2338</strong>, this page brings together an interactive map, attribute filtering, and written documentation in one URL for instructors, potential employers, and family.
+          I built this interactive web map for <strong>GISSC 2338</strong> to make Corpus Christi's storm inlet infrastructure visible and easy to explore. Whether viewed by fellow residents, civil planners, or potential employers, the application turns municipal asset records into a practical tool for understanding how drainage coverage supports community resilience across the Coastal Bend.
         </p>
       </article>
 
       <article class="card">
         <h2>2. Data &amp; Methodology</h2>
         <p>
-          <strong>Data Source:</strong> Sourced from the <em>City of Corpus Christi Open Data Portal</em> (ArcGIS Online Item ID: <code>9da8c5ac2e1a4378973bf6dd7df64e92</code>).
+          <strong>Data Source:</strong> This map connects directly to the <em>City of Corpus Christi Open Data Portal</em> Storm Inlets feature layer (ArcGIS Online Item ID: <code>9da8c5ac2e1a4378973bf6dd7df64e92</code>), where each point feature represents a mapped storm drainage inlet along city streets and right-of-ways.
         </p>
         <p>
-          <strong>Architecture &amp; Tech Stack:</strong> Built with HTML, CSS, and ArcGIS Maps SDK for JavaScript Map Components, loading the hosted feature service directly into the browser and hosting the finished page on GitHub Pages.
+          <strong>Observed Spatial Patterns:</strong> Exploring the dataset reveals dense, linear clusters of inlets aligned along major arterial roadways, commercial corridors, and older urban grid neighborhoods—such as Downtown, Uptown, and the Southside—where impervious pavement generates high runoff. By contrast, inlet spacing widens in lower-density outer zones and near natural drainage outfalls, reflecting differences in street curb design and stormwater conveyance systems.
         </p>
       </article>
 
       <article class="card">
         <h2>3. Spatial Analysis &amp; Capabilities</h2>
         <ul>
-          <li><strong>Dynamic Attribute Querying:</strong> Choose a field and value in the query bar above the map to filter visible features and update the feature count.</li>
-          <li><strong>Interactive Feature Inspection:</strong> Click any feature on the map to open the popup component and view its attribute values.</li>
-          <li><strong>Navigation &amp; Context Controls:</strong> Search locations, switch basemaps, toggle layers, view the legend, reset the view, and check distance with the scale bar.</li>
+          <li><strong>Dynamic Attribute Querying:</strong> Use the filter bar above the map to isolate storm inlets by specific attributes (such as inlet type, status, material, or district) and watch the live feature count update to compare infrastructure distribution.</li>
+          <li><strong>Interactive Feature Inspection:</strong> Click any storm inlet point on the map to trigger the <code>&lt;arcgis-popup&gt;</code> component and inspect its municipal asset ID, structural attributes, and maintenance details.</li>
+          <li><strong>Basemap &amp; Neighborhood Comparison:</strong> Switch to aerial imagery using the basemap gallery or search specific Corpus Christi streets with <code>&lt;arcgis-search&gt;</code> to see how inlet placement aligns with intersections, low spots, and surrounding development.</li>
         </ul>
       </article>
     </section>
@@ -311,57 +311,4 @@
           fieldSelect.innerHTML = "";
           datasetLayer.fields
             .filter(f => ["string", "integer", "small-integer", "double", "single"].includes(f.type))
-            .forEach(field => {
-              const option = document.createElement("option");
-              option.value = field.name;
-              option.dataset.type = field.type;
-              option.textContent = field.alias || field.name;
-              fieldSelect.appendChild(option);
-            });
-
-          if (datasetLayer.fullExtent) {
-            mapEl.view.goTo(datasetLayer.fullExtent).catch(() => {});
-          }
-
-          updateFeatureCount();
-        } catch (err) {
-          console.error("Error loading Corpus Christi layer:", err);
-          countDisplay.textContent = "Error loading layer (check dataset permissions or ID).";
-        }
-      });
-
-      async function updateFeatureCount() {
-        const count = await datasetLayer.queryFeatureCount();
-        countDisplay.textContent = `Showing ${count.toLocaleString()} features`;
-      }
-
-      applyBtn.addEventListener("click", async () => {
-        const selectedOption = fieldSelect.options[fieldSelect.selectedIndex];
-        const fieldName = selectedOption.value;
-        const fieldType = selectedOption.dataset.type;
-        const rawVal = filterInput.value.trim();
-
-        if (!fieldName || !rawVal) return;
-
-        if (fieldType === "string") {
-          const safeVal = rawVal.replace(/'/g, "''");
-          datasetLayer.definitionExpression = `UPPER(${fieldName}) LIKE UPPER('%${safeVal}%')`;
-        } else if (!isNaN(rawVal)) {
-          datasetLayer.definitionExpression = `${fieldName} = ${Number(rawVal)}`;
-        } else {
-          alert("Please enter a valid numeric value for this field.");
-          return;
-        }
-
-        await updateFeatureCount();
-      });
-
-      resetBtn.addEventListener("click", async () => {
-        filterInput.value = "";
-        datasetLayer.definitionExpression = null;
-        await updateFeatureCount();
-      });
-    });
-  </script>
-</body>
-</html>
+            .forEach
