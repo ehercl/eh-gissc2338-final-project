@@ -324,7 +324,7 @@
           Growing up in Corpus Christi, I have seen firsthand how quickly heavy coastal downpours, tropical storms, and flat coastal terrain can lead to localized street flooding. Storm inlets serve as the critical first entry point of the city's drainage network, capturing surface runoff before water backs up into neighborhoods, intersections, and low-lying corridors.
         </p>
         <p>
-          I developed this interactive web map for <strong>GISSC 2338</strong> to make Corpus Christi's storm inlet infrastructure accessible and easy to explore. Built as a portfolio piece for residents, civil planners, and prospective employers, the application turns municipal asset records into a practical tool for evaluating how drainage coverage supports community resilience across the Coastal Bend.
+          I chose this interactive web map for GISSC 2338 to make Corpus Christi's storm inlet infrastructure accessible and easy to explore. Built as a portfolio piece for residents, civil planners, and prospective employers, the map turns municipal asset records into a practical tool for evaluating how drainage coverage supports community resilience across the Coastal Bend.
         </p>
       </article>
 
@@ -338,17 +338,21 @@
         </p>
       </article>
 
-      <article class="card">
-        <h2>3. Spatial Analysis &amp; Capabilities</h2>
+<article class="card">
+        <h2>3. Spatial Analysis &amp; Findings</h2>
+        <p>
+          <strong>Key Analytical Findings:</strong> Querying and examining the storm inlet dataset across Corpus Christi reveals clear relationships between urban density, roadway geometry, and stormwater management:
+        </p>
         <ul>
-          <li><strong>Dynamic Attribute Querying:</strong> Use the filter bar above the map to isolate storm inlets by attribute (such as inlet type, status, material, or district). Applying a query updates the layer's SQL definition expression and recalculates the live feature count.</li>
-          <li><strong>Interactive Feature Inspection:</strong> Click any storm inlet point on the map to trigger the <code>&lt;arcgis-popup&gt;</code> component and inspect its municipal asset ID, structural fields, and maintenance attributes.</li>
-          <li><strong>Basemap &amp; Neighborhood Comparison:</strong> Switch to aerial imagery with <code>&lt;arcgis-basemap-gallery&gt;</code> or jump to specific Corpus Christi streets with <code>&lt;arcgis-search&gt;</code> to examine how inlet placement aligns with intersections, low spots, and surrounding development.</li>
+          <li><strong>High-Density Urban &amp; Coastal Concentration:</strong> Filtering and zooming into older commercial and residential cores—such as Downtown, Uptown, North Beach, and the Southside—shows tightly spaced inlet networks positioned at nearly every intersection. Because these areas have high percentages of impervious asphalt and concrete combined with low coastal elevation, dense inlet placement is essential to prevent rapid street pooling during intense Gulf Coast rainstorms.</li>
+          <li><strong>Corridor &amp; Intersection Alignment:</strong> Switching to aerial imagery via <code>&lt;arcgis-basemap-gallery&gt;</code> demonstrates that inlets are systematically placed at curb returns, gutter low points, and along major multi-lane arterials (such as SPID, Staples Street, and Ocean Drive) to intercept sheet flow before runoff can sheet across high-traffic intersections.</li>
+          <li><strong>Suburban &amp; Outer-Zone Transitions:</strong> Moving outward toward newer suburban developments and industrial or agricultural edges reveals wider spacing between mapped inlets, reflecting a shift toward open drainage ditches, detention ponds, and natural bayou or creek outfalls rather than continuous curb-and-gutter collection.</li>
+          <li><strong>Interactive Verification:</strong> You can replicate these findings directly on the map by using the <strong>Filter Attribute</strong> bar above to isolate specific inlet types or districts and watching the live feature count adjust, or by clicking individual points to inspect asset records in the <code>&lt;arcgis-popup&gt;</code> window.</li>
         </ul>
       </article>
     </section>
   </main>
-
+  
   <footer>
     <p>Created for GISSC 2338 • Data provided by the City of Corpus Christi Open Data Portal • Built with ArcGIS Maps SDK for JavaScript</p>
   </footer>
